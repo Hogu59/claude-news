@@ -74,14 +74,15 @@ PLIST
 install() {
   mkdir -p "$LA" "$REPO/logs"
   chmod +x "$REPO"/run-briefing.sh "$REPO"/run-notify.sh "$REPO"/generate.sh "$REPO"/publish.sh "$REPO"/notify.sh 2>/dev/null || true
-  write_plist "$BRIEF" run-briefing.sh 9 0
-  write_plist "$NOTIFY" run-notify.sh 10 0
+  # 2026-12-19: 전체 1시간 앞당김 (briefing 09:00→08:00, notify 09:55→08:55)
+  write_plist "$BRIEF" run-briefing.sh 8 0
+  write_plist "$NOTIFY" run-notify.sh 8 55
   for L in "$BRIEF" "$NOTIFY"; do
     la_load "$LA/$L.plist"
     echo "loaded: $L  ($REPO)"
   done
   echo ""
-  echo "✅ 설치 완료. 매일 09:00 briefing, 10:00 notify(평일)."
+  echo "✅ 설치 완료. 매일 08:00 briefing, 08:55 notify(평일)."
   echo "   ⚠️ runCLAUDErun의 briefing/notify 태스크는 이제 비활성화하세요(중복 방지)."
   echo "   ⚠️ Mac 잠자기 방지(Amphetamine 또는 pmset) 유지 필요."
   echo "   ℹ️ 설정 > 로그인 항목에 'bash' 백그라운드 항목 2개가 보이는 건 정상(briefing·notify 잡)."
